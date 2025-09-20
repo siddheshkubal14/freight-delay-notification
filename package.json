@@ -1,0 +1,39 @@
+{
+    "name": "freight-delay-notification",
+    "version": "1.0.0",
+    "description": "Temporal workflow for freight delay detection + AI-generated notifications",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "tsc",
+        "lint": "eslint . --ext .ts",
+        "dev:worker": "tsc && ts-node worker.ts",
+        "dev:start": "tsc && ts-node workflows/startWorkflow.ts",
+        "dev:server": "tsc && ts-node server.ts",
+        "test": "tsc && mocha dist/test/**/*.test.js --exit --timeout 5000"
+    },
+    "dependencies": {
+        "@temporalio/client": "^1.10.0",
+        "@temporalio/worker": "^1.10.0",
+        "cors": "^2.8.5",
+        "cross-fetch": "^3.1.5",
+        "dotenv": "^16.0.0",
+        "express": "^5.1.0",
+        "express-rate-limit": "^7.5.1",
+        "helmet": "^8.1.0",
+        "winston": "^3.17.0",
+        "zod": "^4.1.9"
+    },
+    "devDependencies": {
+        "@types/chai": "^5.2.2",
+        "@types/chai-as-promised": "^8.0.2",
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.3",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^24.0.10",
+        "chai": "^4.5.0",
+        "chai-as-promised": "^7.1.2",
+        "mocha": "^11.7.1",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.2"
+    }
+}
