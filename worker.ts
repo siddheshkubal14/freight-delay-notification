@@ -4,13 +4,17 @@
  * Starts a Temporal worker that registers the workflow and activities.
  */
 
-import { Worker } from "@temporalio/worker";
+import { Worker, NativeConnection } from "@temporalio/worker";
 import * as activities from "./activities";
 import config from "./config";
 import { log } from "./utils/logger";
 
 async function run() {
+    const connection = await NativeConnection.connect({
+        address: process.env.TEMPORAL_ADDRESS || "temporal:7233"
+    });
     const worker = await Worker.create({
+        connection: connection,
         // Load all workflows from the workflows folder
         workflowsPath: require.resolve("./workflows/delayWorkflow"),
         activities,

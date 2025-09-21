@@ -13,6 +13,19 @@ npm install
 npm run test
 echo "All tests passed ✅"
 
+
+# Step 0.1: Ensure Temporal stack is running
+echo "Checking if Temporal stack is running..."
+if [ -z "$(docker ps -q -f name=temporal)" ]; then
+    echo "Temporal not running. Starting Temporal stack..."
+    cd docker-compose
+    docker compose up -d
+    cd ..
+else
+    echo "Temporal stack is already running ✅"
+fi
+
+
 # Step 1: Cleanup
 echo "Stopping containers..."
 docker compose down --remove-orphans || true
@@ -32,9 +45,7 @@ docker tag ${DOCKER_USERNAME}/${REPO_NAME}:worker-latest ${DOCKER_USERNAME}/${RE
 # Step 4: Push images to Docker Hub
 echo "Pushing to Docker Hub..."
 docker push ${DOCKER_USERNAME}/${REPO_NAME}:api-latest
-docker push ${DOCKER_USERNAME}/${REPO_NAME}:api-${TAG}
 docker push ${DOCKER_USERNAME}/${REPO_NAME}:worker-latest
-docker push ${DOCKER_USERNAME}/${REPO_NAME}:worker-${TAG}
 
 # Step 5: Deploy using local images
 echo "Deploying locally using Docker Compose..."

@@ -6,7 +6,7 @@ const config = {
     apiKey: process.env.API_KEY ?? "",
     allowedOrigins: process.env.ALLOWED_ORIGINS?.split(",").map(origin => origin.trim()) || [],
     temporal: {
-        address: process.env.TEMPORAL_ADDRESS ?? "localhost:7233",
+        address: process.env.TEMPORAL_ADDRESS ?? "temporal:7233",
         namespace: process.env.TEMPORAL_NAMESPACE ?? "default",
         taskQueue: process.env.TEMPORAL_TASK_QUEUE ?? "freight-delay-queue",
         maxConcurrentActivityTaskExecutions: process.env.TEMPORAL_MAX_CONCURRENT_ACTIVITIES ?? 5,
