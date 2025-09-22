@@ -18,7 +18,7 @@ A resilient, modular, and scalable system that detects freight delivery delays u
 
 ## File and Folder Structure
 
-```
+```bash
 .
 ├── app.ts / server.ts / worker.ts     # Entry points (API server & Temporal worker)
 ├── config.ts / constants.ts           # Configuration and constants
@@ -96,8 +96,8 @@ set via .env file and dotenv module
 
 - `api` service: REST API
 - `worker` service: Temporal worker
-- `temporal` service: Temporal server
-- `postgres` service: Temporal DB
+- `temporal` service: Temporal auto-setup server
+
 
 ### Deploy Locally
 
